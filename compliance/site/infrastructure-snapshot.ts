@@ -1,7 +1,7 @@
 import type { InfrastructureSnapshot } from '@root/compliance/site/types';
 
 export const INFRASTRUCTURE_SNAPSHOT: InfrastructureSnapshot | null = {
-  "captured_at": "2026-11-06T07:17:57Z",
+  "captured_at": "2026-11-17T09:49:17Z",
   "aws": {
     "regions": [
       {
@@ -207,7 +207,7 @@ export const INFRASTRUCTURE_SNAPSHOT: InfrastructureSnapshot | null = {
         "active_keys": 1,
         "unused_keys": 0,
         "last_used": "2026-11-06",
-        "last_used_service": "iam",
+        "last_used_service": "s3",
         "owner_tagged": true
       },
       {
@@ -216,7 +216,7 @@ export const INFRASTRUCTURE_SNAPSHOT: InfrastructureSnapshot | null = {
         "mfa": false,
         "active_keys": 1,
         "unused_keys": 0,
-        "last_used": "2026-11-06",
+        "last_used": "2026-11-17",
         "last_used_service": "s3",
         "owner_tagged": true
       },
@@ -284,7 +284,7 @@ export const INFRASTRUCTURE_SNAPSHOT: InfrastructureSnapshot | null = {
       "cipher": "TLS_AES_256_GCM_SHA384",
       "tls_1_1": "refused",
       "issuer": "Google Trust Services WE1",
-      "valid_to": "2026-12-08T07:06:28.000Z",
+      "valid_to": "2027-02-05T09:59:40.000Z",
       "error": null
     },
     {

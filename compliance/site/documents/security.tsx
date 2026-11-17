@@ -237,7 +237,7 @@ export function PenetrationTesting() {
             ['Type', 'Internal white-box assessment by INTDEV engineering'],
             ['Targets', 'The INTDEV API (source, configuration, and dependencies), api.internet.dev, users.garden, internet.dev, terminalgraph.com, the AWS account, and the Render services and database'],
             ['Methods', 'Review of authentication and authorization code paths and of credential and cryptography handling; a dependency audit of the full production dependency tree; external TLS and redirect testing of each hostname; read-only review of AWS IAM, MFA, security groups, and GuardDuty; review of Render database network and backup configuration'],
-            ['Findings', 'Two high-severity dependency advisories (sharp, fixed and live in 2.0.8; zod, awaiting an upstream release under an approved risk treatment plan), one high and two medium configuration and cryptography findings, two moderate dependency advisories (fixed in 2.0.9), and one low finding'],
+            ['Findings', 'Two high-severity dependency advisories (sharp, fixed and live in 2.0.8; zod, fixed in 2.0.36 by overriding the zod 3 that @atproto requires with the patched zod 4.6.7), one high and two medium configuration and cryptography findings, two moderate dependency advisories (fixed in 2.0.9), and one low finding'],
           ]}
         />
       </Section>
@@ -817,7 +817,7 @@ export function RemediatedVulnerabilities() {
       </Section>
       <Section title="Remediated findings">
         <Group>
-          <p>Each remediated finding with the change that fixed it, the release that shipped it, and how the fix was verified. GHSA-wq5f-xc86-pv6w is the high-severity finding from this scan, and it is live in production.</p>
+          <p>Each remediated finding with the change that fixed it, the release that shipped it, and how the fix was verified. GHSA-wq5f-xc86-pv6w and GHSA-mrhx-c7xc-m3w5 are the high-severity dependency findings from this scan; each record shows whether its fix is live in production.</p>
           <RemediationRecords ids={remediated} />
         </Group>
       </Section>
