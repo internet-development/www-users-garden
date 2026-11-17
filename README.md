@@ -31,6 +31,8 @@ After signing in, **COMPLIANCE** in the sidebar holds **Checklist**, **Device ch
 
 Next.js 16 does not provide `next lint`; this repository has no configured linter. Type checking and the pond tests are separate checks. The pond test loader compiles its TypeScript modules with the installed compiler CLI into a temporary directory and removes it on process exit.
 
+`.gitignore` excludes `package-lock.json`, so every `npm install` resolves the newest versions allowed by the ranges in `package.json`. `npm audit` needs a local lockfile; `npm install` writes one, or run `npm install --package-lock-only` first.
+
 `next.config.js` disables automatic framework edits to the repository’s `AGENTS.md`.
 
 The YAML files directly under `.github/` are inactive workflow templates; GitHub Actions only runs workflows under `.github/workflows/`.
