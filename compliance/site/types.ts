@@ -416,6 +416,7 @@ export interface AwsTrail {
   delivery_error: boolean;
   bucket_versioning: boolean;
   bucket_object_lock: boolean;
+  bucket_mfa_delete: boolean;
 }
 
 export interface AwsIamUser {

@@ -1,8 +1,8 @@
 import type { DeployStatus } from '@root/compliance/site/types';
 
-export const DEPLOY_SNAPSHOT_CAPTURED_AT = '2026-11-17T09:49:10Z';
+export const DEPLOY_SNAPSHOT_CAPTURED_AT = '2026-11-17T10:30:49Z';
 
-export const RENDER_MEMBERSHIP_CHECKED_AT: string | null = '2026-11-17T09:49:10Z';
+export const RENDER_MEMBERSHIP_CHECKED_AT: string | null = '2026-11-17T10:30:49Z';
 
 export const RENDER_MEMBERSHIP_SNAPSHOT: Record<string, boolean | null> = {
   '3b1bda59-6474-4cb4-9883-63772d575992': false,
@@ -16,7 +16,7 @@ export const DEPLOY_SNAPSHOT: Record<string, DeployStatus> = {
     service: { name: 'internet-apis', label: 'INTDEV API', url: 'https://api.internet.dev', provider: 'render', type: 'web_service', region: 'oregon', branch: 'main', auto_deploy: true, auto_deploy_trigger: 'commit', suspended: false },
     state: 'operational',
     live_deploy_id: 'dep-dbpvotg473hc73cao9pg',
-    fetched_at: '2026-11-17T09:49:10Z',
+    fetched_at: '2026-11-17T10:30:49Z',
     deploys: [
       { id: 'dep-dbpvotg473hc73cao9pg', status: 'live', trigger: 'new_commit', commit: { id: null, short_id: 'd2fffc1', message: 'fix(office): protect desk holders and upgrade earlier schemas' }, created_at: '2026-11-11T05:26:14.846392Z', started_at: '2026-11-11T05:26:14.817349Z', finished_at: '2026-11-11T05:30:16.917373Z', duration_seconds: 242 },
       { id: 'dep-dbmos17f3r2c73al20o0', status: 'deactivated', trigger: 'new_commit', commit: { id: null, short_id: '5597ae8', message: '2.0.34' }, created_at: '2026-11-06T08:21:24.209924Z', started_at: '2026-11-06T08:21:24.177831Z', finished_at: '2026-11-06T08:25:05.894019Z', duration_seconds: 222 },
@@ -34,7 +34,7 @@ export const DEPLOY_SNAPSHOT: Record<string, DeployStatus> = {
     service: { name: 'www-users-garden', label: 'Users Garden', url: 'https://users.garden', provider: 'render', type: 'web_service', region: 'ohio', branch: 'main', auto_deploy: true, auto_deploy_trigger: 'commit', suspended: false },
     state: 'operational',
     live_deploy_id: 'dep-dbu18brm8hqs73fd8mt0',
-    fetched_at: '2026-11-17T09:49:10Z',
+    fetched_at: '2026-11-17T10:30:49Z',
     deploys: [
       { id: 'dep-dbu18brm8hqs73fd8mt0', status: 'live', trigger: 'new_commit', commit: { id: null, short_id: 'dd4922e', message: '1.1.24' }, created_at: '2026-11-17T08:45:35.612928Z', started_at: '2026-11-17T08:45:35.582344Z', finished_at: '2026-11-17T08:46:49.911288Z', duration_seconds: 74 },
       { id: 'dep-dbq8nve7bikc73ai9ps0', status: 'deactivated', trigger: 'new_commit', commit: { id: null, short_id: 'b3ee3f2', message: '1.1.22' }, created_at: '2026-11-11T15:38:37.103458Z', started_at: '2026-11-11T15:38:37.07287Z', finished_at: '2026-11-11T15:39:43.354713Z', duration_seconds: 66 },
@@ -52,7 +52,7 @@ export const DEPLOY_SNAPSHOT: Record<string, DeployStatus> = {
     service: { name: 'terminalgraph', label: 'Terminal Graph', url: 'https://terminalgraph.com', provider: 'render', type: 'web_service', region: 'oregon', branch: 'main', auto_deploy: true, auto_deploy_trigger: 'commit', suspended: false },
     state: 'operational',
     live_deploy_id: 'dep-db456fjbc2fs73bdi7ag',
-    fetched_at: '2026-11-17T09:49:10Z',
+    fetched_at: '2026-11-17T10:30:49Z',
     deploys: [
       { id: 'dep-db456fjbc2fs73bdi7ag', status: 'live', trigger: 'new_commit', commit: { id: null, short_id: 'c736a16', message: 'chore(release): update beta appcast for v0.16.0-beta' }, created_at: '2026-10-09T02:36:46.809088Z', started_at: '2026-10-09T02:36:46.781831Z', finished_at: '2026-10-09T02:37:57.311141Z', duration_seconds: 71 },
       { id: 'dep-db3f2hbl550s73aemk5g', status: 'deactivated', trigger: 'new_commit', commit: { id: null, short_id: '1398546', message: 'chore(release): update beta appcast for v0.15.0-beta' }, created_at: '2026-10-08T01:26:29.372272Z', started_at: '2026-10-08T01:26:29.341818Z', finished_at: '2026-10-08T01:27:38.93284Z', duration_seconds: 70 },
@@ -70,7 +70,7 @@ export const DEPLOY_SNAPSHOT: Record<string, DeployStatus> = {
     service: { name: 'www-internet-v3', label: 'INTDEV', url: 'https://internet.dev', provider: 'render', type: 'web_service', region: 'ohio', branch: 'main', auto_deploy: true, auto_deploy_trigger: 'commit', suspended: false },
     state: 'operational',
     live_deploy_id: 'dep-dbu1nih42hec73duvv10',
-    fetched_at: '2026-11-17T09:49:10Z',
+    fetched_at: '2026-11-17T10:30:49Z',
     deploys: [
       { id: 'dep-dbu1nih42hec73duvv10', status: 'live', trigger: 'new_commit', commit: { id: null, short_id: '0fa4a53', message: '0.0.42' }, created_at: '2026-11-17T09:18:02.335279Z', started_at: '2026-11-17T09:18:02.306291Z', finished_at: '2026-11-17T09:19:09.230362Z', duration_seconds: 67 },
       { id: 'dep-dbmouf8u01pc739bncs0', status: 'deactivated', trigger: 'new_commit', commit: { id: null, short_id: 'd427cbf', message: '0.0.41' }, created_at: '2026-11-06T08:26:37.524377Z', started_at: '2026-11-06T08:26:37.499886Z', finished_at: '2026-11-06T08:27:44.001421Z', duration_seconds: 67 },

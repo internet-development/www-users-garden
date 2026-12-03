@@ -495,6 +495,20 @@ export const VULNERABILITIES: Vulnerability[] = [
       { label: 'Release', detail: 'Ships in INTDEV API 2.0.32. This page reports it live when api.internet.dev serves 2.0.32 or later; CodeQL closes the alerts on its next analysis of main.', href: '/compliance/ci-cd' },
     ],
   },
+  {
+    id: 'INTDEV-2026-LOG-01',
+    component: 'AWS CloudTrail log bucket',
+    severity: 'Low',
+    found: 'December 1, 2026',
+    status: 'Open, remediation ready for the AWS account root user',
+    state: 'open',
+    fixed_in: null,
+    action: 'Found by Vanta’s automated test “Deleting from a logging bucket requires MFA”. The S3 bucket that receives the multi-region CloudTrail trail is versioned, has Object Lock, and refuses requests without TLS, but S3 MFA Delete was off. With MFA Delete on, permanently deleting a log version or changing the bucket’s versioning requires the AWS account root user and its MFA device. AWS lets only the root user turn it on, so the owner makes the change with one maintainer command that reads the bucket first, refuses when the bucket has lifecycle rules (S3 does not allow them with MFA Delete), confirms the root sign-in, and reads the result back. The bucket has no lifecycle rules, so no retention rule is removed. SLA: 90 days (March 1, 2027); the target is Vanta’s remediation date, December 8, 2026.',
+    evidence: [
+      { label: 'Detection', detail: 'Vanta test logging-buckets-have-MFA-delete-config, failing since December 1, 2026 17:00 UTC on the CloudTrail bucket only' },
+      { label: 'Configuration read', detail: 'AWS read of December 2, 2026: versioning Enabled, MFA Delete off, no lifecycle configuration, Object Lock enabled, CloudTrail logging with no delivery error', href: '/compliance/intrusion-detection' },
+    ],
+  },
 ];
 
 export const OSPREY = {

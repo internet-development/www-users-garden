@@ -596,6 +596,7 @@ export function IntrusionDetection() {
             ['Finding notifications', 'The EventBridge rule intdev-guardduty-findings-to-sns matches every GuardDuty finding at every severity and targets the SNS topic intdev-guardduty-alerts, which has a confirmed email subscription to eng@internet.dev', AWS_REGIONS.join(', ')],
             ['VPC Flow Logs', 'One flow log per VPC capturing ALL traffic to the CloudWatch log group /intdev/vpc-flow-logs, kept for 365 days', AWS_REGIONS.join(', ')],
             ['Malware Protection for S3', 'Active on the buckets that hold customer uploads', 'us-west-2'],
+            ['CloudTrail', 'The multi-region trail management-events-trail records AWS account activity in an S3 bucket that is versioned, has Object Lock, and refuses requests without TLS. MFA Delete on that bucket means permanently deleting a log version, or changing its versioning, requires the AWS account root user and its MFA device; the CloudTrail check below reads whether it is on, and INTDEV-2026-LOG-01 tracks turning it on', 'Every region, delivered to a bucket in us-west-2'],
             ['Edge', 'Cloudflare proxies every public hostname, with DDoS protection and TLS termination', 'Global'],
           ]}
         />

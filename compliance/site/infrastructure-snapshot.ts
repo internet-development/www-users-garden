@@ -1,7 +1,7 @@
 import type { InfrastructureSnapshot } from '@root/compliance/site/types';
 
 export const INFRASTRUCTURE_SNAPSHOT: InfrastructureSnapshot | null = {
-  "captured_at": "2026-11-17T09:49:17Z",
+  "captured_at": "2026-12-02T01:27:07Z",
   "aws": {
     "regions": [
       {
@@ -196,7 +196,8 @@ export const INFRASTRUCTURE_SNAPSHOT: InfrastructureSnapshot | null = {
         "logging": true,
         "delivery_error": false,
         "bucket_versioning": true,
-        "bucket_object_lock": true
+        "bucket_object_lock": true,
+        "bucket_mfa_delete": false
       }
     ],
     "iam_users": [
@@ -206,8 +207,8 @@ export const INFRASTRUCTURE_SNAPSHOT: InfrastructureSnapshot | null = {
         "mfa": true,
         "active_keys": 1,
         "unused_keys": 0,
-        "last_used": "2026-11-06",
-        "last_used_service": "s3",
+        "last_used": "2026-12-02",
+        "last_used_service": "iam",
         "owner_tagged": true
       },
       {
@@ -216,7 +217,7 @@ export const INFRASTRUCTURE_SNAPSHOT: InfrastructureSnapshot | null = {
         "mfa": false,
         "active_keys": 1,
         "unused_keys": 0,
-        "last_used": "2026-11-17",
+        "last_used": "2026-12-02",
         "last_used_service": "s3",
         "owner_tagged": true
       },
@@ -274,7 +275,7 @@ export const INFRASTRUCTURE_SNAPSHOT: InfrastructureSnapshot | null = {
       "cipher": "TLS_AES_256_GCM_SHA384",
       "tls_1_1": "refused",
       "issuer": "Google Trust Services WE1",
-      "valid_to": "2026-12-26T04:59:02.000Z",
+      "valid_to": "2027-02-23T05:45:19.000Z",
       "error": null
     },
     {
@@ -304,7 +305,7 @@ export const INFRASTRUCTURE_SNAPSHOT: InfrastructureSnapshot | null = {
       "cipher": "TLS_AES_256_GCM_SHA384",
       "tls_1_1": "refused",
       "issuer": "Google Trust Services WE1",
-      "valid_to": "2026-12-21T03:54:57.000Z",
+      "valid_to": "2027-02-18T12:43:43.000Z",
       "error": null
     }
   ]

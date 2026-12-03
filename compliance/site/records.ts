@@ -525,6 +525,10 @@ const SECURITY_GROUP_FINDING = 'INTDEV-2026-NET-02';
 
 export const OPEN_SECURITY_GROUP_FINDING: string | null = VULNERABILITIES.some((finding) => finding.id === SECURITY_GROUP_FINDING && finding.state === 'open') ? SECURITY_GROUP_FINDING : null;
 
+const LOG_BUCKET_MFA_DELETE_FINDING = 'INTDEV-2026-LOG-01';
+
+export const LOG_BUCKET_FINDING: string | null = VULNERABILITIES.some((finding) => finding.id === LOG_BUCKET_MFA_DELETE_FINDING && finding.state === 'open') ? LOG_BUCKET_MFA_DELETE_FINDING : null;
+
 const RECORD_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 export function formatRecordDay(value: string): string {
