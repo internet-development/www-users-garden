@@ -217,6 +217,8 @@ onUserAuthenticate, onSetUsername, onSetUserData, onUserChangePassword,
 onUserRegenerateAPIKey, onGetAllOrganizations, onOrganizationAddUser, etc.
 ```
 
+Save a phone number only through `onSaveUserPhone`, and never include `phone` in another `onSetUserData` call: the API stores it encrypted outside `users.data` and keeps it when it is left out. `onRequestSmsConsent` links the separate text-message number. See **Text messages** in `README.md` and **User Phone Numbers** in `../apis/AGENTS.md`.
+
 ### Authentication
 
 - Cookie-based sessions using `gardening_session` cookie

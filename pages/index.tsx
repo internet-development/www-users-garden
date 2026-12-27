@@ -252,13 +252,20 @@ function ExampleRootSinglePageApplication(props) {
           }
         }}
         onSaveCurrentUserDataField={async ({ name, value }) => {
+          // NOTE(jimmylee)
+          // The API encrypts the account number outside `users.data`. Any other
+          // spelling of this field would be stored as readable application data.
+          if (name.trim().toLowerCase() === 'phone') {
+            const result = await onSaveSmsPhone(value);
+            if (!result.success) alert(result.message);
+            return;
+          }
+
           const nextData = Utilities.sanitizeObject({ [name]: value });
           if (!nextData) {
             alert('You must provide an object');
             return;
           }
-
-          if (name === 'phone' && typeof value === 'string') nextData.phone = value;
 
           const response = await Queries.onSetUserData({ key, id: props.viewer.id, updates: nextData });
           if (!response) {
@@ -278,13 +285,15 @@ function ExampleRootSinglePageApplication(props) {
         onSaveCurrentUserData={async () => {
           if (!currentUser) return;
 
-          const nextData = Utilities.sanitizeObject(currentUser.data);
+          // NOTE(jimmylee)
+          // The API keeps the saved number when `phone` is left out, even with
+          // `forcePush`, so this save cannot overwrite it with an older one.
+          const { phone, ...applicationData } = currentUser.data;
+          const nextData = Utilities.sanitizeObject(applicationData);
           if (!nextData) {
             alert('You must provide an object');
             return;
           }
-
-          if (typeof currentUser.data.phone === 'string') nextData.phone = currentUser.data.phone;
 
           const response = await Queries.onSetUserData({ key, id: props.viewer.id, updates: nextData, forcePush: true });
           if (!response) {

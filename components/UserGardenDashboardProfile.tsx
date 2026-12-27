@@ -22,6 +22,11 @@ export default function UserGardenDashboardProfile(props) {
   const isPartner = props.viewer.level >= Constants.Users.tiers.PARTNER;
   const isAdmin = props.viewer.level >= Constants.Users.tiers.ADMIN;
 
+  // NOTE(jimmylee)
+  // The API adds the account's phone number to `viewer.data` when it answers,
+  // but it is not application data. Text messages above is where it is edited.
+  const applicationFields = Object.keys(props.viewer.data).filter((name) => name !== 'phone');
+
   return (
     <StandardLayout>
       <div className={styles.header}>
@@ -135,9 +140,9 @@ export default function UserGardenDashboardProfile(props) {
 
         <div className={styles.group}>
           <div className={styles.groupLabel}>
-            <span className={styles.groupLabelText}>Custom data ({Object.keys(props.viewer.data).length})</span>
+            <span className={styles.groupLabelText}>Custom data ({applicationFields.length})</span>
           </div>
-          {Object.keys(props.viewer.data).map((name) => {
+          {applicationFields.map((name) => {
             const value = props.viewer.data[name];
 
             return (
@@ -153,18 +158,20 @@ export default function UserGardenDashboardProfile(props) {
           })}
         </div>
 
-        <div className={styles.actions}>
-          <Button
-            loading={loading}
-            onClick={async () => {
-              setLoading(true);
-              await props.onSaveCurrentUserData();
-              setLoading(false);
-            }}
-          >
-            Save
-          </Button>
-        </div>
+        {applicationFields.length ? (
+          <div className={styles.actions}>
+            <Button
+              loading={loading}
+              onClick={async () => {
+                setLoading(true);
+                await props.onSaveCurrentUserData();
+                setLoading(false);
+              }}
+            >
+              Save
+            </Button>
+          </div>
+        ) : null}
 
         {props.status['data'] && (
           <div className={styles.status}>
