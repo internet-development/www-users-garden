@@ -1,7 +1,7 @@
 import type { InfrastructureSnapshot } from '@root/compliance/site/types';
 
 export const INFRASTRUCTURE_SNAPSHOT: InfrastructureSnapshot | null = {
-  "captured_at": "2026-12-02T01:27:07Z",
+  "captured_at": "2026-12-15T10:19:01Z",
   "aws": {
     "regions": [
       {
@@ -207,8 +207,8 @@ export const INFRASTRUCTURE_SNAPSHOT: InfrastructureSnapshot | null = {
         "mfa": true,
         "active_keys": 1,
         "unused_keys": 0,
-        "last_used": "2026-12-02",
-        "last_used_service": "iam",
+        "last_used": "2026-12-15",
+        "last_used_service": "sts",
         "owner_tagged": true
       },
       {
@@ -217,7 +217,7 @@ export const INFRASTRUCTURE_SNAPSHOT: InfrastructureSnapshot | null = {
         "mfa": false,
         "active_keys": 1,
         "unused_keys": 0,
-        "last_used": "2026-12-02",
+        "last_used": "2026-12-15",
         "last_used_service": "s3",
         "owner_tagged": true
       },

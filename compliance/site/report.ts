@@ -84,10 +84,17 @@ export function infrastructureChecks(snapshot: InfrastructureSnapshot | null, ch
     return { status: counted(logged, vpcs), result: `${logged} of ${vpcs} VPCs had an active flow log` };
   });
 
-  awsCheck('aws-cloudtrail', 'CloudTrail is logging across regions to a versioned, Object Lock bucket that requires MFA to delete', '/compliance/intrusion-detection', (value) => {
-    const healthy = value.trails.filter((trail) => trail.logging && trail.multi_region && !trail.delivery_error && trail.bucket_versioning && trail.bucket_object_lock && trail.bucket_mfa_delete === true).length;
-    const withoutMfaDelete = value.trails.filter((trail) => trail.bucket_mfa_delete !== true).length;
-    return { status: value.trails.length && healthy === value.trails.length ? 'pass' : 'open', result: value.trails.length ? `${healthy} of ${counting(value.trails.length, 'trail', 'trails')} logging with no delivery error to a versioned, Object Lock bucket with MFA Delete${withoutMfaDelete ? `; MFA Delete is off for ${counting(withoutMfaDelete, 'trail bucket', 'trail buckets')}${LOG_BUCKET_FINDING ? `, tracked as ${LOG_BUCKET_FINDING}` : ''}` : ''}` : 'No trail was found' };
+  awsCheck('aws-cloudtrail', 'CloudTrail logs across regions to a bucket with versioning, Object Lock and MFA Delete', '/compliance/intrusion-detection', ({ trails }) => {
+    const total = trails.length;
+    if (!total) return { status: 'open', result: 'No trail was found' };
+    const logging = trails.filter((trail) => trail.logging && trail.multi_region && !trail.delivery_error).length;
+    const locked = trails.filter((trail) => trail.bucket_versioning && trail.bucket_object_lock).length;
+    const mfa = trails.filter((trail) => trail.bucket_mfa_delete === true).length;
+    const finding = mfa < total && LOG_BUCKET_FINDING ? ` (gap tracked as ${LOG_BUCKET_FINDING})` : '';
+    return {
+      status: logging === total && locked === total && mfa === total ? 'pass' : 'open',
+      result: `${logging} of ${counting(total, 'trail', 'trails')} logging across regions without a delivery error, ${locked} with versioning and Object Lock, ${mfa} with MFA Delete${finding}`,
+    };
   });
 
   awsCheck('aws-snapshots-encrypted', 'No EBS or RDS snapshot is unencrypted', '/compliance/backups', (value) => {

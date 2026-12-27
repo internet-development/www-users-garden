@@ -2,7 +2,7 @@ import Document from '@root/compliance/site/Document';
 import fileVaultEncryption from '@root/compliance/site/images/filevault-encryption.png';
 
 import { API_HOST, AWS_REGIONS, BUG_BOUNTY, CONTACTS, OSPREY, PENETRATION_TEST, SEVERITY_ASSESSMENT, SEVERITY_DEFINITIONS, SOFTWARE_RETIREMENT, VULNERABILITIES } from '@root/compliance/site/facts';
-import { APPLE_ENCRYPTION_SOURCES, APPLICATION_ENCRYPTION, CRYPTOGRAPHY_POLICY_KEYS, DEVICE_CHECK_FRESH_DAYS, DEVICE_CHECK_IN, DEVICE_CHECK_SCRIPT, EVIDENCE_ENDPOINTS, FILEVAULT_REQUIRED, REMOVABLE_MEDIA_CONTROL, REMOVABLE_MEDIA_ENCRYPTION, NETWORK_EXPORTED_AT, RENDER_NETWORK_EXPORT, SECURITY_GROUP_EXPORT, VULNERABILITY_SCAN, XTS_KEY_SIZES, formatRecordDay } from '@root/compliance/site/records';
+import { APPLE_ENCRYPTION_SOURCES, APPLICATION_ENCRYPTION, CRYPTOGRAPHY_POLICY_KEYS, DEVICE_CHECK_FRESH_DAYS, DEVICE_CHECK_IN, DEVICE_CHECK_SCRIPT, EVIDENCE_ENDPOINTS, FILEVAULT_REQUIRED, LOG_BUCKET_MFA_DELETE_FINDING, REMOVABLE_MEDIA_CONTROL, REMOVABLE_MEDIA_ENCRYPTION, NETWORK_EXPORTED_AT, RENDER_NETWORK_EXPORT, SECURITY_GROUP_EXPORT, VULNERABILITY_SCAN, XTS_KEY_SIZES, formatRecordDay } from '@root/compliance/site/records';
 import { Fields, Figure, Group, Links, List, Mail, Member, Section, Table } from '@root/compliance/site/Blocks';
 import { DeviceAntiMalwareReport, DeviceEncryptionReport, DeviceManagementRecord, DevicePatchReport, FileVaultStandardReport, InfrastructureChecks, RemediationRecords, SoftwareInventoryRecord, TlsRecord } from '@root/compliance/site/Evidence';
 import { SegmentationDiagram } from '@root/compliance/site/NetworkDiagram';
@@ -227,6 +227,7 @@ export function PenetrationTesting() {
     <Document
       slug="penetration-testing"
       title="Penetration testing"
+      updated="December 15, 2026"
       summary="INTDEV tests the security of its applications and production network at least once a year, and again after major changes. Every finding gets a remediation plan and is fixed within the vulnerability SLAs."
       controls={['Penetration testing performed']}
     >
@@ -247,7 +248,7 @@ export function PenetrationTesting() {
       </Section>
       <Section title="Remediation evidence and management sign-off">
         <Group>
-          <p>For each finding: the change that fixed it, the release that shipped it, and how the fix was verified, or, for a finding still open, its risk treatment plan with management sign-off. Whether a fix is live is checked against the release api.internet.dev is serving when you load this page.</p>
+          <p>Each record shows the evidence for a fix or the next action for an open finding. Approved risk treatment plans include management sign-off. The API checks each fix against the release serving api.internet.dev when you load this page.</p>
           <RemediationRecords />
         </Group>
       </Section>
@@ -585,6 +586,7 @@ export function IntrusionDetection() {
     <Document
       slug="intrusion-detection"
       title="Intrusion detection"
+      updated="December 15, 2026"
       summary="INTDEV continuously monitors its cloud network for potential security breaches with Amazon GuardDuty, and alerts engineering the moment a finding appears."
       controls={['Intrusion detection system utilized']}
     >
@@ -596,7 +598,7 @@ export function IntrusionDetection() {
             ['Finding notifications', 'The EventBridge rule intdev-guardduty-findings-to-sns matches every GuardDuty finding at every severity and targets the SNS topic intdev-guardduty-alerts, which has a confirmed email subscription to eng@internet.dev', AWS_REGIONS.join(', ')],
             ['VPC Flow Logs', 'One flow log per VPC capturing ALL traffic to the CloudWatch log group /intdev/vpc-flow-logs, kept for 365 days', AWS_REGIONS.join(', ')],
             ['Malware Protection for S3', 'Active on the buckets that hold customer uploads', 'us-west-2'],
-            ['CloudTrail', 'The multi-region trail management-events-trail records AWS account activity in an S3 bucket that is versioned, has Object Lock, and refuses requests without TLS. MFA Delete on that bucket means permanently deleting a log version, or changing its versioning, requires the AWS account root user and its MFA device; the CloudTrail check below reads whether it is on, and INTDEV-2026-LOG-01 tracks turning it on', 'Every region, delivered to a bucket in us-west-2'],
+            ['CloudTrail', <>The multi-region trail records AWS account activity in a versioned S3 bucket with Object Lock and HTTPS-only access. The check below reports log delivery and MFA Delete separately. See <a href={`/compliance/remediated-vulnerabilities#${LOG_BUCKET_MFA_DELETE_FINDING}`}>finding {LOG_BUCKET_MFA_DELETE_FINDING}</a> for the MFA Delete evidence.</>, 'Every region, delivered to a bucket in us-west-2'],
             ['Edge', 'Cloudflare proxies every public hostname, with DDoS protection and TLS termination', 'Global'],
           ]}
         />
@@ -781,6 +783,7 @@ export function VulnerabilityScans() {
     <Document
       slug="vulnerability-scans"
       title="Vulnerability scanning and remediation"
+      updated="December 15, 2026"
       summary="INTDEV scans its external-facing systems, dependencies, and cloud configuration every month, defines each severity in writing, and tracks every critical and high vulnerability to remediation."
       controls={['Vulnerabilities scanned and remediated', 'Service infrastructure maintained']}
     >
@@ -804,13 +807,12 @@ export function VulnerabilityScans() {
 }
 
 export function RemediatedVulnerabilities() {
-  const remediated = VULNERABILITIES.filter((finding) => finding.state !== 'open').map((finding) => finding.id);
-  const treated = VULNERABILITIES.filter((finding) => finding.state === 'open' && finding.treatment).map((finding) => finding.id);
   return (
     <Document
       slug="remediated-vulnerabilities"
       title="Sample of remediated vulnerabilities"
-      summary="Proof of INTDEV’s most recent periodic vulnerability scan, every finding it produced, and how each one was remedied, with the high-severity findings first. The same record is served by the INTDEV API, which checks each fix against the release in production."
+      updated="December 15, 2026"
+      summary="INTDEV’s most recent periodic scan, remediation evidence and open findings, including those from ongoing monitoring. The INTDEV API checks each fix against the release in production."
       controls={['Vulnerabilities scanned and remediated', 'Service infrastructure maintained']}
     >
       <Section title="Most recent periodic scan">
@@ -819,13 +821,13 @@ export function RemediatedVulnerabilities() {
       <Section title="Remediated findings">
         <Group>
           <p>Each remediated finding with the change that fixed it, the release that shipped it, and how the fix was verified. GHSA-wq5f-xc86-pv6w and GHSA-mrhx-c7xc-m3w5 are the high-severity dependency findings from this scan; each record shows whether its fix is live in production.</p>
-          <RemediationRecords ids={remediated} />
+          <RemediationRecords group="fixed" />
         </Group>
       </Section>
-      <Section title="High-severity findings under a risk treatment plan">
+      <Section title="Open findings">
         <Group>
-          <p>These high findings cannot be fully remediated yet. Each has an approved risk treatment plan, compensating controls, and management sign-off, as the Operations Security Policy requires for a finding that cannot meet its SLA.</p>
-          <RemediationRecords ids={treated} />
+          <p>Each open finding shows its status, next action and supporting evidence. A finding that cannot meet its deadline requires a risk treatment plan with compensating controls and management sign-off.</p>
+          <RemediationRecords group="open" />
         </Group>
       </Section>
       <Section title="All findings">

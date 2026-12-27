@@ -19,7 +19,7 @@ export function DataDeletion() {
       title="Customer data deleted on departure"
       summary="When customers leave, INTDEV removes their confidential data from the application environment. Customers can delete their own account at any time in Users Garden, and INTDEV deletes the rest within 30 days of a contract ending. The anonymous record of completed deletions is published below."
       controls={['Customer data deleted upon leaving']}
-      updated="November 6, 2026"
+      updated="December 10, 2026"
     >
       <Section title="Deletion record">
         <Group>
@@ -38,7 +38,7 @@ export function DataDeletion() {
             'Cancel any active subscription first. Users Garden won’t delete an account that still has a live subscription, so nothing keeps billing after the account is gone.',
             'Choose Delete my account and type DELETE-THIS-ACCOUNT-NOW to confirm.',
             'Users Garden calls the INTDEV API’s POST /api/users/delete with the user’s own API key. The API accepts the request only from the account owner or a platform admin.',
-            'The API permanently deletes the user’s row from the production database in one transaction, together with the user’s organization memberships and an anonymous entry in the deletion log. This is a hard delete, not a soft delete. Other records that depend on the account are cascaded or detached by the database’s foreign keys. If a dependent record would block the delete, the request fails without deleting anything partially, and support finishes the deletion by hand.',
+            'The API permanently deletes the user’s row from the production database in one transaction, together with the user’s organization memberships, the user’s waitlist entries, and an anonymous entry in the deletion log. This is a hard delete, not a soft delete. Other records that depend on the account are cascaded or detached by the database’s foreign keys. If a dependent record would block the delete, the request fails without deleting anything partially, and support finishes the deletion by hand.',
           ]}
         />
       </Section>
@@ -48,6 +48,7 @@ export function DataDeletion() {
           rows={[
             ['Account, email, password hash, API key, profile data, SMS contact', 'Deleted immediately', '—'],
             ['Organization memberships', 'Deleted with the account in the same transaction (from INTDEV API 2.0.9)', '—'],
+            ['Waitlist entries (the entry accepted for the account and every entry under its email)', 'Deleted with the account in the same transaction (from the INTDEV API release after 2.1.3)', '—'],
             ['Analytics project memberships', 'Deleted with the account (cascade)', '—'],
             ['Slide decks and assets the user created', 'Detached from the user by the database, then tombstoned by the slide cleanup worker', 'Per the slide retention rules'],
             ['Uploaded files in S3', 'Removed by support on request, or within 30 days of contract termination. The buckets that hold uploads are versioned and never expire old versions automatically, so a removal deletes every stored version of the file, not just the current one', '30 days'],

@@ -169,6 +169,7 @@ export function AccessRequests() {
     <Document
       slug="access-requests"
       title="Access requests"
+      updated="December 15, 2026"
       summary="Access to in-scope systems comes from a person’s role, or from a documented access request approved by a manager or system owner before anything is provisioned."
       controls={['Access requests required']}
     >
@@ -194,8 +195,8 @@ export function AccessRequests() {
       <Section title="Role-based access in practice">
         <List
           items={[
-            'AWS. Only the local-only admin user, which has MFA, can change the account. Applications use separate programmatic users scoped to S3. Vanta reads through the read-only vanta-auditor role.',
-            'Account administration credentials live only in a maintainer’s local, git-ignored .env and are never deployed. Running services use separate production credentials.',
+            'The AWS administrator uses a separate IAM account with MFA for routine changes. The account owner handles tasks that require the root user and MFA, including enabling S3 MFA Delete. Vanta reads through the read-only vanta-auditor role.',
+            'The maintainer keeps IAM administration credentials in a local, git-ignored .env. Root credentials stay with the owner. Neither is deployed. Applications use separate programmatic credentials for S3.',
             'Render. Environment secrets are visible only to workspace members with access to that service.',
             'INTDEV API. Platform admin (tier 100) is granted only by an existing admin, and organization roles are granted by organization admins.',
           ]}

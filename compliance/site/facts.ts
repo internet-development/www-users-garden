@@ -500,13 +500,15 @@ export const VULNERABILITIES: Vulnerability[] = [
     component: 'AWS CloudTrail log bucket',
     severity: 'Low',
     found: 'December 1, 2026',
-    status: 'Open, remediation ready for the AWS account root user',
+    status: 'Open, S3 rejected the request to enable MFA Delete',
     state: 'open',
     fixed_in: null,
-    action: 'Found by Vanta’s automated test “Deleting from a logging bucket requires MFA”. The S3 bucket that receives the multi-region CloudTrail trail is versioned, has Object Lock, and refuses requests without TLS, but S3 MFA Delete was off. With MFA Delete on, permanently deleting a log version or changing the bucket’s versioning requires the AWS account root user and its MFA device. AWS lets only the root user turn it on, so the owner makes the change with one maintainer command that reads the bucket first, refuses when the bucket has lifecycle rules (S3 does not allow them with MFA Delete), confirms the root sign-in, and reads the result back. The bucket has no lifecycle rules, so no retention rule is removed. SLA: 90 days (March 1, 2027); the target is Vanta’s remediation date, December 8, 2026.',
+    action: 'The account owner must choose how to proceed after S3 rejected the December 15 request. Only the AWS root user can enable MFA Delete. The control would require root authentication and an MFA code to permanently delete a log version or change the bucket’s versioning. Vanta’s December 8, 2026 target has passed. The 90-day internal deadline is March 1, 2027.',
     evidence: [
       { label: 'Detection', detail: 'Vanta test logging-buckets-have-MFA-delete-config, failing since December 1, 2026 17:00 UTC on the CloudTrail bucket only' },
-      { label: 'Configuration read', detail: 'AWS read of December 2, 2026: versioning Enabled, MFA Delete off, no lifecycle configuration, Object Lock enabled, CloudTrail logging with no delivery error', href: '/compliance/intrusion-detection' },
+      { label: 'Owner-reported attempt', detail: 'On December 15, 2026, the owner reported that S3 rejected PutBucketVersioning with InvalidRequest (“DevPay and Mfa are mutually exclusive authorization methods.”)' },
+      { label: 'CloudTrail history', detail: 'The December 15, 2026 lookup in us-west-2 returned no root PutBucketVersioning event for this bucket.' },
+      { label: 'Configuration read', detail: 'On December 15, 2026, S3 reported versioning and Object Lock enabled, no lifecycle configuration and MFA Delete off. CloudTrail was logging with no delivery error.', href: '/compliance/intrusion-detection' },
     ],
   },
 ];

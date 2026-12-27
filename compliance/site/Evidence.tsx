@@ -372,12 +372,12 @@ export function TrainingRoster() {
 
 type LiveVulnerability = Vulnerability & { live_in_production: boolean | null };
 
-export function RemediationRecords(props: { ids?: string[] }) {
+export function RemediationRecords(props: { group?: 'open' | 'fixed' }) {
   const path = EVIDENCE_ENDPOINTS.vulnerabilities;
   const { data, source } = useEvidence<{ findings: LiveVulnerability[]; evidence: EvidenceMeta }>(path);
   const live = new Map((data?.findings ?? []).map((finding) => [finding.id, finding]));
   const register: Vulnerability[] = served(data?.evidence, data?.findings, VULNERABILITIES);
-  const findings = props.ids ? register.filter((finding) => props.ids?.includes(finding.id)) : register;
+  const findings = props.group ? register.filter((finding) => (finding.state === 'open' ? 'open' : 'fixed') === props.group) : register;
 
   return (
     <div className={styles.group}>
@@ -386,7 +386,7 @@ export function RemediationRecords(props: { ids?: string[] }) {
         const production = finding.fixed_in ? (current ? (current.live_in_production ? `Yes, api.internet.dev is serving ${data?.evidence.release ?? 'a release'} (fix in ${finding.fixed_in})` : `Not yet; fix ships in ${finding.fixed_in}`) : `Fix in ${finding.fixed_in}; pending live check`) : 'Not applicable until remediated';
         return (
           <div key={finding.id} className={styles.group}>
-            <h3 className={styles.recordTitle}>
+            <h3 id={finding.id} className={styles.recordTitle}>
               {finding.id} · {finding.severity}
             </h3>
             <div className={styles.fields}>
