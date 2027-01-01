@@ -223,7 +223,8 @@ Save a phone number only through `onSaveUserPhone`, and never include `phone` in
 
 - Cookie-based sessions using `gardening_session` cookie
 - Session key passed as `key` prop through component tree
-- OAuth support: Google, Apple, Bluesky
+- OAuth support: Google and Apple
+- `pages/oauth.tsx` receives the encrypted key a sign-in returns. `Server.readSignInToken` checks that it is a working API key, the response sets the cookie, and the browser gets only a redirect. Never return the decrypted value in page props or HTML: that lets anyone decrypt text of their choosing
 - Server-side auth via `Server.setup(context)` in `getServerSideProps`
 
 ---
@@ -306,6 +307,7 @@ npm run build        # Production build
 npm start            # Production server on port 10000
 npm run typecheck    # Check TypeScript without emitting files
 npm run test:pond    # Check pond simulation and geometry
+npm run test:oauth   # Check the sign-in return page
 ```
 
 ---

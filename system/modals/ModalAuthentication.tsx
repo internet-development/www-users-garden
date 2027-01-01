@@ -5,7 +5,6 @@ import * as React from 'react';
 import * as Utilities from '@common/utilities';
 
 import ActionItem from '@system/documents/ActionItem';
-import Bluesky from '@system/svg/social/Bluesky';
 import Button from '@system/Button';
 import Cookies from '@modules/cookies';
 import Google from '@system/svg/social/Google';
@@ -106,11 +105,6 @@ export default function ModalAuthentication(props) {
           {loading ? null : (
             <Button loading={loading} href="https://api.internet.dev/authenticate-google" style={{ marginTop: 16, width: '100%' }}>
               <Google height="16px" style={{ marginRight: 16 }} /> Sign in with Google
-            </Button>
-          )}
-          {loading ? null : (
-            <Button visual loading={loading} style={{ marginTop: 16, width: '100%' }}>
-              <Bluesky height="16px" style={{ marginRight: 16, color: '#0A7AFF' }} /> Sign in with Bluesky
             </Button>
           )}
         </div>

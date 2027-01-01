@@ -206,7 +206,7 @@ const IsometricProductBox = React.forwardRef<HTMLDivElement, ResizableProductBox
                   <br />{' '}
                   <span style={{ display: 'block', paddingLeft: 16, borderLeft: `4px solid #dcdcdc`, opacity: 0.6 }}>
                     Make me a website that allows anyone to make a multiplayer spreadsheet, with a standard marketing page, but you can test the product from the marketing page,
-                    and add Google sign in and Bluesky sign in.
+                    and add Google sign in and Apple sign in.
                   </span>
                 </div>
                 <div className={styles.column} style={{ textTransform: 'uppercase', letterSpacing: 0 }}>

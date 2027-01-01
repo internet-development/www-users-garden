@@ -217,7 +217,7 @@ curl -X POST "https://api.internet.dev/api/organizations/update" \\
         `}</MonospacePreview>
 
         <P style={{ marginTop: 88 }}>
-          If a user signs up through OAuth (Google, Apple, or Bluesky), we generate a password for them and send it by email. You can customize that email too.
+          If a user signs up through OAuth (Google or Apple), we generate a password for them and send it by email. You can customize that email too.
         </P>
         <MonospacePreview title="api/organizations/update" style={{ marginTop: 24 }}>{`
 curl -X POST "https://api.internet.dev/api/organizations/update" \\

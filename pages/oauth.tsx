@@ -1,40 +1,21 @@
-import * as React from 'react';
-import * as Utilities from '@common/utilities';
 import * as Server from '@common/server';
 
-import AnyTextHeader from '@components/AnyTextHeader';
-import Cookies from '@modules/cookies';
-
-function OAuthPage(props) {
-  React.useEffect(() => {
-    if (Utilities.isEmpty(props.code)) {
-      window.location.replace('/');
-    }
-
-    Cookies.set('gardening_session', props.code, { secure: true });
-    window.location.replace('/');
-  });
-
-  return <AnyTextHeader>REDIRECTING ...</AnyTextHeader>;
+// NOTE(@jimmylee)
+// The browser only ever sees a redirect. Returning the decrypted value, even
+// in a page that forwards at once, let anyone use this route to decrypt text
+// of their choosing, so a value is used only when it is a working API key.
+export default function OAuthPage() {
+  return null;
 }
 
-export async function getServerSideProps(context) {
-  if (Utilities.isEmpty(context.query.key)) {
-    return {
-      redirect: {
-        permanent: false,
-        destination: `/`,
-      },
-    };
+export async function getServerSideProps({ query, res }) {
+  const sessionKey = await Server.readSignInToken(query.key);
+
+  res.setHeader('Cache-Control', 'private, no-store');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  if (sessionKey) {
+    res.setHeader('Set-Cookie', `gardening_session=${sessionKey}; Path=/; Secure; SameSite=Lax`);
   }
 
-  const code = Server.decrypt(String(context.query.key));
-
-  return {
-    props: {
-      code,
-    },
-  };
+  return { redirect: { permanent: false, destination: '/' } };
 }
-
-export default OAuthPage;
